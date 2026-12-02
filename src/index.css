@@ -51,8 +51,7 @@ body {
   position: absolute;
   left: 0;
   width: 100%;
-  background: #09090b; /* flat so adjacent belts read as one seamless ground */
-  transform-origin: 50% 100%;
+  background: var(--bg, #09090b); /* flat so adjacent belts read as one seamless ground */
 }
 
 .pre-center {
@@ -60,16 +59,26 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 26px;
+  gap: 30px;
   color: var(--text);
+  will-change: transform, opacity, filter;
 }
 
 .pre-frame {
   position: relative;
-  width: min(240px, 56vw);
+  width: min(220px, 52vw);
   aspect-ratio: 1;
-  border: 1px solid rgba(255, 255, 255, 0.16);
 }
+
+/* frame drawn as four separate edges so each can grow in */
+.pre-edge {
+  position: absolute;
+  background: var(--line-strong);
+}
+.pre-edge.top { top: 0; left: 0; width: 100%; height: 1px; transform-origin: 0 50%; }
+.pre-edge.bottom { bottom: 0; left: 0; width: 100%; height: 1px; transform-origin: 100% 50%; }
+.pre-edge.right { top: 0; right: 0; width: 1px; height: 100%; transform-origin: 50% 0; }
+.pre-edge.left { top: 0; left: 0; width: 1px; height: 100%; transform-origin: 50% 100%; }
 
 .pre-plus {
   position: absolute;
@@ -90,30 +99,81 @@ body {
 .pre-plus.bl { bottom: -18px; left: -18px; }
 .pre-plus.br { bottom: -18px; right: -18px; }
 
-/* crop window over the 1024px brand square: shows a 460px region centred on
-   the mark and wordmark (source centre 512, 510) */
-.pre-logo {
+/* soft gold bloom behind the mark as it fills */
+.pre-glow {
   position: absolute;
-  inset: 0;
-  overflow: hidden;
-  mix-blend-mode: screen; /* drops the inverted near-black backing into the ground */
+  inset: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 165, 92, 0.22), transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
 }
 
-.pre-logo img {
+.pre-mark {
   position: absolute;
-  left: -61.3%;
-  top: -60.9%;
-  width: 222.6%;
-  max-width: none;
-  height: auto;
-  /* white lines on black; the hue turn brings the inverted accent back to gold */
-  filter: invert(1) hue-rotate(180deg);
-  user-select: none;
+  inset: 14%;
+  width: 72%;
+  height: 72%;
+  overflow: visible;
+}
+
+.pre-mark path {
+  fill: var(--fg, #ededef);
+  stroke: var(--fg, #ededef);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.pre-mark path.pre-mark-accent {
+  fill: #c9a55c;
+  stroke: #c9a55c;
+}
+
+.pre-name {
+  display: flex;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pre-name-mask {
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.pre-name-mask > span {
+  display: inline-block;
+}
+
+.pre-meter {
+  position: absolute;
+  top: calc(100% + 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.pre-track {
+  display: block;
+  width: 120px;
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.pre-bar {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  transform-origin: 0 50%;
 }
 
 .pre-counter {
-  position: absolute;
-  top: calc(100% + 40px);
   display: flex;
   align-items: baseline;
   font-family: var(--font-display);

@@ -1,10 +1,10 @@
 import { motion as Motion } from "framer-motion";
-import { FaArrowRight } from "react-icons/fa";
-import GradientASCII from "./reactbits/GradientASCII";
+import { FaArrowRight, FaDownload } from "react-icons/fa";
+import NeonGlyphs from "./reactbits/NeonGlyphs";
 import profile from "../assets/myprofile.png";
+import { useThemeMode } from "../themeMode";
 
-// greys only, so the ASCII field reads as texture behind the type rather than color
-const ASCII_COLORS = ["#09090b", "#27272a", "#71717a", "#d4d4d8"];
+const GLYPH_COLORS = ["#a6f3fa", "#6fd6f7", "#af9cf5", "#e88fce"];
 
 const rise = (delay) => ({
     initial: { opacity: 0, y: 24 },
@@ -12,22 +12,25 @@ const rise = (delay) => ({
     transition: { duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] },
 });
 
-const Hero = () => (
+const Hero = () => {
+    const isLight = useThemeMode() === "light";
+    return (
     <section className="hero" id="home">
-        <GradientASCII
-            className="hero-ascii"
-            colors={ASCII_COLORS}
-            shape="horizon"
-            cellSize={14}
-            density={0.7}
-            glyphOpacity={0.6}
-            glow={0.1}
-            gradientOpacity={0.55}
-            grain={0.05}
-            flicker={0.1}
-            speed={0.6}
-            clickEffect="none"
-            fontFamily='"Geist Mono", ui-monospace, monospace'
+        <NeonGlyphs
+            className="hero-glyphs"
+            aria-hidden="true"
+            colors={GLYPH_COLORS}
+            cellSize={18}
+            depth={6}
+            density={0.11}
+            speed={0.12}
+            glow={0.4}
+            flicker={0.15}
+            scramble={0.25}
+            aberration={0.15}
+            opacity={isLight ? 0.42 : 0.65}
+            lightMode={isLight}
+            dpr={1}
         />
         <div className="hero-fade" aria-hidden="true" />
 
@@ -54,6 +57,9 @@ const Hero = () => (
                     <a href="#contact" className="btn btn-ghost">
                         Get in touch
                     </a>
+                    <a href={`${import.meta.env.BASE_URL}NKCV.pdf`} className="btn btn-ghost" download="Naing-Khant-CV.pdf">
+                        Download CV <FaDownload aria-hidden="true" />
+                    </a>
                 </Motion.div>
             </div>
 
@@ -79,6 +85,7 @@ const Hero = () => (
             <span className="hero-scroll-line" aria-hidden="true" />
         </Motion.a>
     </section>
-);
+    );
+};
 
 export default Hero;

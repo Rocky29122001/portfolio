@@ -22,9 +22,9 @@ vi.mock('framer-motion', () => ({
   }),
 }));
 
-// The ASCII background needs WebGL2, which jsdom does not provide
-vi.mock('../reactbits/GradientASCII', () => ({
-  default: () => <div data-testid="gradient-ascii-mock" />,
+// The glyph background needs WebGL2, which jsdom does not provide
+vi.mock('../reactbits/NeonGlyphs', () => ({
+  default: () => null,
 }));
 
 describe('Hero component', () => {

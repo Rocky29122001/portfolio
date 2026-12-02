@@ -54,10 +54,9 @@ describe('About component', () => {
     ]);
   });
 
-  it('renders three numbered principles', () => {
-    const { container } = render(<About />);
-    const nums = [...container.querySelectorAll('.principle-num')].map((n) => n.textContent);
-    expect(nums).toEqual(['01', '02', '03']);
-    expect(screen.getByText('Clean code')).toBeInTheDocument();
+  it('renders three engineering principles in the bento grid', () => {
+    render(<About />);
+    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    expect(screen.getByRole('heading', { name: 'Clean code' })).toBeInTheDocument();
   });
 });

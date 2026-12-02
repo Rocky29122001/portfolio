@@ -11,6 +11,11 @@
       rel="stylesheet"
     />
     <title>Naing Khant | Portfolio</title>
+    <script>
+      try {
+        if (localStorage.getItem("nk-theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

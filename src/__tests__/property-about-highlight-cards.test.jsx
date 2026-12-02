@@ -9,7 +9,7 @@ import About from '../components/About';
  * Validates: Requirements 3.2
  *
  * Render the About component and assert that the number of principle items
- * (`.principles li`) is >= 3 across 100 iterations.
+ * is >= 3 across 100 iterations.
  */
 
 // Mock framer-motion so Motion.<tag> renders as that plain tag
@@ -44,8 +44,9 @@ describe('Property 4: About section renders >= 3 highlight cards', () => {
   it('property: About always renders at least 3 principle items (100 iterations)', () => {
     fc.assert(
       fc.property(fc.integer(), () => {
-        const { container } = render(<About />);
-        const highlightBoxes = container.querySelectorAll('.principles li');
+        const { container, unmount } = render(<About />);
+        const highlightBoxes = container.querySelectorAll('.magic-bento > li');
+        unmount();
         expect(highlightBoxes.length).toBeGreaterThanOrEqual(3);
       }),
       { numRuns: 100 }

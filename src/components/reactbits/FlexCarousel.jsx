@@ -278,6 +278,7 @@ const FlexCarousel = ({
   focusOnClick = true,
   autoplay = false,
   interval = 4,
+  drift = 0, // px per second of continuous travel; 0 keeps the stepped reel
   captions = true,
   captureWheel = true,
   onChange,
@@ -323,6 +324,7 @@ const FlexCarousel = ({
       focusOnClick,
       autoplay,
       interval,
+      drift,
       captureWheel
     };
     engineRef.current?.wake();
@@ -752,6 +754,29 @@ const FlexCarousel = ({
         goal = snapPoint(m, goal);
         mode = 'spring';
       }
+      // continuous marquee travel: pos and goal move together so the spring
+      // stays at rest, and hover/drag/focus simply stops it where it is
+      if (
+        s.drift > 0 &&
+        !reducedMotion &&
+        introState.done &&
+        focus.target === 0 &&
+        focus.t < 0.01 &&
+        !pointer.over &&
+        !pointer.down &&
+        !hasFocus &&
+        mode === 'spring' &&
+        Math.abs(goal - pos) < 1 &&
+        Math.abs(vel) < 1 &&
+        now - interactedAt > 1500
+      ) {
+        pos += s.drift * dt;
+        goal = pos;
+        vel = 0;
+        animating = true;
+      }
+      if (s.drift > 0 && !reducedMotion) animating = true;
+
       if (!pointer.dragging) {
         const spinning = introState.running && introState.kind === 'spin';
         const stiffness = spinning ? 9 : mode === 'wheel' ? 80 : 55;

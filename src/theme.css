@@ -294,10 +294,11 @@ button:focus-visible {
   isolation: isolate;
 }
 
-.hero-ascii {
-  position: absolute !important;
+.hero .hero-glyphs {
+  position: absolute;
   inset: 0;
   z-index: -2;
+  pointer-events: none;
 }
 
 /* keeps the type legible where it overlaps the brightest glyphs */
@@ -336,12 +337,11 @@ button:focus-visible {
   height: 100%;
   object-fit: cover;
   object-position: 50% 20%;
-  filter: grayscale(1) contrast(1.05) brightness(0.92);
-  transition: filter 0.6s ease;
+  transition: transform 0.8s var(--ease-out);
 }
 
 .hero-photo:hover img {
-  filter: grayscale(0.2) contrast(1) brightness(1);
+  transform: scale(1.02);
 }
 
 .hero-eyebrow {
@@ -680,42 +680,6 @@ button:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-.principles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 72px 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--line);
-}
-
-.principles li {
-  padding: 28px 28px 0 0;
-}
-
-.principles li + li {
-  padding-left: 28px;
-  border-left: 1px solid var(--line);
-}
-
-.principle-num {
-  color: var(--fg-faint);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-}
-
-.principles h3 {
-  margin: 14px 0 8px;
-  color: var(--fg);
-  font-size: 1.05rem;
-  font-weight: 500;
-}
-
-.principles p {
-  color: var(--fg-muted);
-  font-size: 0.92rem;
-}
-
 /* ---------- contact ---------- */
 .contact-section {
   padding-bottom: clamp(96px, 12vw, 140px);
@@ -915,16 +879,6 @@ footer {
     width: clamp(96px, 26vw, 148px);
   }
 
-  .principles {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .principles li,
-  .principles li + li {
-    padding: 24px 0;
-    border-left: 0;
-    border-bottom: 1px solid var(--line);
-  }
 }
 
 @media (max-width: 600px) {

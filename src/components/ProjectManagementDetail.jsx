@@ -53,7 +53,7 @@ const screens = [
 const systemFeatures = [
   {
     title: "Role-based access",
-    text: "Site engineers, checkers, and approvers see the same records through a role tied to their account, so the mobile client and the Laravel API agree on what a given user can do.",
+    text: "Site engineers, checkers, and approvers see the same records through a role tied to their account, so the Flutter client and the Laravel API agree on what a given user can do.",
   },
   {
     title: "Prepared / checked / approved workflow",
@@ -65,7 +65,7 @@ const systemFeatures = [
   },
   {
     title: "Laravel REST API backend",
-    text: "The mobile client talks to a Laravel API for authentication, password recovery, site data, and task/category management, keeping business logic off the device.",
+    text: "The Flutter client talks to a Laravel API for authentication, password recovery, site data, and task/category management, keeping business logic off the device.",
   },
 ];
 
@@ -106,7 +106,7 @@ const ProjectManagementDetail = ({ onNavigate }) => (
 
       <h1>Project Management System</h1>
       <p>
-        An internal construction site management app: a role-based mobile
+        An internal construction site management app: a role-based Flutter
         client for site engineers, backed by a Laravel API that handles
         authentication, site records, and a prepared-checked-approved
         monthly plan workflow.
@@ -115,7 +115,7 @@ const ProjectManagementDetail = ({ onNavigate }) => (
       <div className="detail-tags" aria-label="Technologies used">
         <span>Laravel</span>
         <span>REST API</span>
-        <span>Mobile</span>
+        <span>Flutter</span>
       </div>
 
       <div style={{ marginTop: "24px", display: "flex", gap: "12px", flexWrap: "wrap" }}>
@@ -138,7 +138,7 @@ const ProjectManagementDetail = ({ onNavigate }) => (
         <p className="detail-kicker">Field operations</p>
         <h2>Built for engineers who work between sites, not a desk</h2>
         <p>
-          The client is a mobile app first: a construction site engineer signs
+          In the Flutter app, a construction site engineer signs
           in, checks a specific site's monthly plans, and sees exactly who
           prepared, checked, or approved each stage — without needing the
           office-only tools a desktop dashboard would assume.
@@ -234,7 +234,7 @@ const ProjectManagementDetail = ({ onNavigate }) => (
         <h2>Why this goes beyond a CRUD admin panel</h2>
       </div>
       <p>
-        The Project Management System demonstrates a mobile client built
+        The Project Management System demonstrates a Flutter client built
         around how site engineers actually work — one site, one monthly
         plan, one accountable approval trail at a time — backed by a Laravel
         API that enforces roles and workflow state instead of trusting the

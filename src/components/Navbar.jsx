@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 import NkMark from "./NkMark";
+import ThemeSwitch from "./ThemeSwitch";
 
 const links = [
     { id: "work", label: "Work" },
@@ -62,15 +63,18 @@ const Navbar = () => {
                 ))}
             </nav>
 
-            <button
-                type="button"
-                className="nav-toggle"
-                onClick={() => setOpen((o) => !o)}
-                aria-expanded={open}
-                aria-label={open ? "Close menu" : "Open menu"}
-            >
-                {open ? <FaTimes /> : <FaBars />}
-            </button>
+            <div className="nav-actions">
+                <ThemeSwitch />
+                <button
+                    type="button"
+                    className="nav-toggle"
+                    onClick={() => setOpen((o) => !o)}
+                    aria-expanded={open}
+                    aria-label={open ? "Close menu" : "Open menu"}
+                >
+                    {open ? <FaTimes /> : <FaBars />}
+                </button>
+            </div>
         </header>
     );
 };

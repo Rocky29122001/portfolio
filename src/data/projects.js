@@ -27,8 +27,8 @@ export const workProjects = [
   },
   {
     title: "Project Management System",
-    desc: "Internal site management app: mobile client with Laravel API backend for roles, content, and operations.",
-    tags: ["Laravel", "REST API", "Mobile"],
+    desc: "Internal site management app with a Flutter client and a Laravel API for roles, content, and operations.",
+    tags: ["Laravel", "REST API", "Flutter"],
     link: "/projects/project-management-system",
     showDetail: true,
     image: pmsHero,

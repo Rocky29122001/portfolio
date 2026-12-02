@@ -1,5 +1,6 @@
 import { motion as Motion } from "framer-motion";
 import { workProjects, academicProjects } from "../data/projects";
+import MagicBento from "./reactbits/MagicBento";
 
 const allProjects = [...workProjects, ...academicProjects];
 
@@ -64,19 +65,7 @@ const About = () => (
             </Motion.div>
         </div>
 
-        <ul className="principles">
-            {principles.map((item, i) => (
-                <Motion.li
-                    key={item.title}
-                    {...reveal}
-                    transition={{ ...reveal.transition, delay: 0.08 * i }}
-                >
-                    <span className="principle-num">{String(i + 1).padStart(2, "0")}</span>
-                    <h3>{item.title}</h3>
-                    <p>{item.text}</p>
-                </Motion.li>
-            ))}
-        </ul>
+        <MagicBento items={principles} />
     </section>
 );
 

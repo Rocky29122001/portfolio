@@ -24,9 +24,9 @@ const WorkCarousel = ({ onNavigate }) => {
                 <p className="section-label">01 — Selected work</p>
                 <h2 className="section-title">Things I've built.</h2>
                 <p className="section-sub">
-                    The reel advances on its own. Drag or use the arrow keys
-                    to browse, and click the centered project to open its
-                    case study.
+                    The reel drifts on its own and loops forever. Hover to
+                    pause, drag or use the arrow keys to browse, and click the
+                    centered project to open its case study.
                 </p>
             </div>
 
@@ -44,8 +44,7 @@ const WorkCarousel = ({ onNavigate }) => {
                     radius={6}
                     fit="landscape"
                     captions
-                    autoplay
-                    interval={4}
+                    drift={60}
                     captureWheel={false}
                     focusOnClick={false}
                     onChange={(index) => setActive(index)}
